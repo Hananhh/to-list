@@ -1,0 +1,61 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { TaskDashboard } from "@/components/task-dashboard";
+
+beforeEach(() => {
+  localStorage.clear();
+});
+
+describe("Todo interface", () => {
+  it("adds a task and updates the remaining count", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+
+    await user.type(screen.getByLabelText("Tên công việc"), "Mua sữa");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+
+    expect(screen.getByText("Mua sữa")).toBeInTheDocument();
+    expect(screen.getByText("Còn 1 việc")).toBeInTheDocument();
+  });
+
+  it("shows a validation error and does not add a whitespace-only task", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+
+    await user.type(screen.getByLabelText("Tên công việc"), "   ");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+
+    expect(screen.getByText(/phải dài từ 1 đến 100 ký tự/)).toBeInTheDocument();
+    expect(screen.getByText("Còn 0 việc")).toBeInTheDocument();
+  });
+
+  it("marks a task complete, filters it, and deletes it", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+    await user.type(screen.getByLabelText("Tên công việc"), "Nộp báo cáo");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+    await user.click(screen.getByRole("checkbox", { name: "Nộp báo cáo" }));
+
+    expect(screen.getByText("Còn 0 việc")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Chưa xong" }));
+    expect(screen.queryByText("Nộp báo cáo")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Đã xong" }));
+    expect(screen.getByText("Nộp báo cáo")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Xóa" }));
+    expect(screen.queryByText("Nộp báo cáo")).not.toBeInTheDocument();
+  });
+
+  it("restores saved tasks when the dashboard mounts again", async () => {
+    const user = userEvent.setup();
+    const firstRender = render(<TaskDashboard />);
+    await user.type(screen.getByLabelText("Tên công việc"), "Đọc chương 2");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+    firstRender.unmount();
+
+    render(<TaskDashboard />);
+    expect(await screen.findByText("Đọc chương 2")).toBeInTheDocument();
+  });
+});
