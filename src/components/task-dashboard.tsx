@@ -5,6 +5,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { TaskForm } from "@/components/task-form";
 import { TaskList } from "@/components/task-list";
 import {
+  clearCompletedTasks,
   countRemaining,
   createTask,
   filterTasks,
@@ -37,6 +38,7 @@ export function TaskDashboard() {
     [filter, tasks],
   );
   const remaining = countRemaining(tasks);
+  const completedCount = tasks.length - remaining;
   const updateTasks = (update: (currentTasks: TodoTask[]) => TodoTask[]) => {
     saveTasks(update(getTasksSnapshot()));
   };
@@ -54,6 +56,10 @@ export function TaskDashboard() {
 
   const deleteTask = (taskId: string) => {
     updateTasks((currentTasks) => removeTask(currentTasks, taskId));
+  };
+
+  const clearCompleted = () => {
+    updateTasks((currentTasks) => clearCompletedTasks(currentTasks));
   };
 
   return (
@@ -107,9 +113,20 @@ export function TaskDashboard() {
             ))}
           </div>
 
-          <p aria-live="polite" className="text-sm text-[#64748B]">
-            Còn {remaining} việc
-          </p>
+          <div className="flex items-center gap-3">
+            <p aria-live="polite" className="text-sm text-[#64748B]">
+              Còn {remaining} việc
+            </p>
+            {completedCount > 0 ? (
+              <button
+                type="button"
+                onClick={clearCompleted}
+                className="rounded-md px-2.5 py-1 text-sm font-medium text-[#DC2626] transition-colors hover:bg-[#FEF2F2]"
+              >
+                Dọn việc hoàn thành
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <TaskList

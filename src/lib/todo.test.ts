@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
 import {
+  clearCompletedTasks,
   countRemaining,
   createTask,
   filterTasks,
@@ -61,6 +62,11 @@ describe("task list operations", () => {
   it("counts only unfinished tasks", () => {
     expect(countRemaining([])).toBe(0);
     expect(countRemaining(tasks)).toBe(1);
+  });
+
+  it("clears only completed tasks without mutating the original list", () => {
+    expect(clearCompletedTasks(tasks)).toEqual([tasks[0]]);
+    expect(tasks).toHaveLength(2);
   });
 });
 
