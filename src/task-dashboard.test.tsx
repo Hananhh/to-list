@@ -17,7 +17,7 @@ describe("Todo interface", () => {
     await user.click(screen.getByRole("button", { name: "Thêm" }));
 
     expect(screen.getByText("Mua sữa")).toBeInTheDocument();
-    expect(screen.getByText("Còn 2 việc")).toBeInTheDocument();
+    expect(screen.getByText("Còn 1 việc")).toBeInTheDocument();
   });
 
   it("shows a validation error and does not add a whitespace-only task", async () => {
@@ -57,5 +57,26 @@ describe("Todo interface", () => {
 
     render(<TaskDashboard />);
     expect(await screen.findByText("Đọc chương 2")).toBeInTheDocument();
+  });
+
+  it("clears only completed tasks when clicking Xóa đã xong", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+
+    await user.type(screen.getByLabelText("Tên công việc"), "Làm bài tập");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+    await user.type(screen.getByLabelText("Tên công việc"), "Ôn tập");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+
+    expect(
+      screen.queryByRole("button", { name: "Xóa đã xong" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("checkbox", { name: "Làm bài tập" }));
+    await user.click(screen.getByRole("button", { name: "Xóa đã xong" }));
+
+    expect(screen.queryByText("Làm bài tập")).not.toBeInTheDocument();
+    expect(screen.getByText("Ôn tập")).toBeInTheDocument();
+    expect(screen.getByText("Còn 1 việc")).toBeInTheDocument();
   });
 });
