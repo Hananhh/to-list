@@ -123,7 +123,7 @@ export function TaskDashboard() {
                 onClick={clearCompleted}
                 className="rounded-md px-2.5 py-1 text-sm font-medium text-[#DC2626] transition-colors hover:bg-[#FEF2F2]"
               >
-                Xóa đã xong
+                Dọn việc hoàn thành
               </button>
             ) : null}
           </div>

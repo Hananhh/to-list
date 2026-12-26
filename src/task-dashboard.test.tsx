@@ -59,7 +59,7 @@ describe("Todo interface", () => {
     expect(await screen.findByText("Đọc chương 2")).toBeInTheDocument();
   });
 
-  it("clears only completed tasks when clicking Xóa đã xong", async () => {
+  it("clears only completed tasks when clicking Dọn việc hoàn thành", async () => {
     const user = userEvent.setup();
     render(<TaskDashboard />);
 
@@ -69,11 +69,13 @@ describe("Todo interface", () => {
     await user.click(screen.getByRole("button", { name: "Thêm" }));
 
     expect(
-      screen.queryByRole("button", { name: "Xóa đã xong" }),
+      screen.queryByRole("button", { name: "Dọn việc hoàn thành" }),
     ).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("checkbox", { name: "Làm bài tập" }));
-    await user.click(screen.getByRole("button", { name: "Xóa đã xong" }));
+    await user.click(
+      screen.getByRole("button", { name: "Dọn việc hoàn thành" }),
+    );
 
     expect(screen.queryByText("Làm bài tập")).not.toBeInTheDocument();
     expect(screen.getByText("Ôn tập")).toBeInTheDocument();
