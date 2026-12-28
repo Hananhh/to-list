@@ -83,7 +83,7 @@ export function TaskDashboard() {
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h1 className="text-[28px] font-semibold tracking-tight text-[#0F172A] md:text-[32px]">
-              Danh sách bài học hôm nay
+              Quản lý công việc học tập hôm nay
             </h1>
             <p className="mt-1 text-sm text-[#475569] md:text-base">
               Giữ vững sự tập trung, hoàn thành từng mục tiêu nhỏ mỗi ngày.

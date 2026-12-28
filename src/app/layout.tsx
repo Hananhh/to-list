@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Việc học của tôi",
+  title: "Việc học của tôi — Quản lý công việc",
   description: "Quản lý việc học tập cá nhân với giao diện tối giản, tập trung và thân thiện.",
 };
 
