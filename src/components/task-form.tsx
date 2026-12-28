@@ -17,6 +17,8 @@ const validateTitle = (title: string) => {
 export function TaskForm({ onAdd }: TaskFormProps) {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const trimmedLength = value.trim().length;
+  const isTooLong = trimmedLength > 100;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -36,9 +38,18 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     <section className="mb-8 rounded-xl border border-[#E2E8F0] bg-white p-3 shadow-sm transition-all duration-200 focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#DBEAFE]">
       <form onSubmit={handleSubmit} className="flex flex-col items-stretch gap-2 sm:flex-row" noValidate>
         <div className="relative flex-1">
-          <label htmlFor="task-title-input" className="mb-2 block text-sm font-semibold text-[#0F172A]">
-            Tên công việc
-          </label>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <label htmlFor="task-title-input" className="block text-sm font-semibold text-[#0F172A]">
+              Tên công việc
+            </label>
+            <span
+              className={`text-xs font-medium ${
+                isTooLong ? "text-[#DC2626]" : "text-[#64748B]"
+              }`}
+            >
+              {trimmedLength}/100 ký tự
+            </span>
+          </div>
 
           <div className="relative">
             <span className="material-symbols-outlined pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-[#64748B]">
