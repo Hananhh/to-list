@@ -96,4 +96,19 @@ describe("Todo interface", () => {
     await user.type(input, "a".repeat(101));
     expect(screen.getByText("101/100 ký tự")).toBeInTheDocument();
   });
+
+  it("filters displayed tasks by search keyword", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+
+    await user.type(screen.getByLabelText("Tên công việc"), "Học Toán");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+    await user.type(screen.getByLabelText("Tên công việc"), "Đọc Văn");
+    await user.click(screen.getByRole("button", { name: "Thêm" }));
+
+    await user.type(screen.getByLabelText("Tìm kiếm công việc"), "toán");
+
+    expect(screen.getByText("Học Toán")).toBeInTheDocument();
+    expect(screen.queryByText("Đọc Văn")).not.toBeInTheDocument();
+  });
 });

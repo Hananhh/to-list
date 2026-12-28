@@ -43,6 +43,12 @@ export function filterTasks(
   return tasks;
 }
 
+export function searchTasks(tasks: TodoTask[], query: string): TodoTask[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return tasks;
+  return tasks.filter((task) => task.title.toLowerCase().includes(normalized));
+}
+
 export function countRemaining(tasks: TodoTask[]): number {
   return tasks.filter((task) => !task.completed).length;
 }
