@@ -30,6 +30,10 @@ export function removeTask(tasks: TodoTask[], id: string): TodoTask[] {
   return tasks.filter((task) => task.id !== id);
 }
 
+export function clearCompletedTasks(tasks: TodoTask[]): TodoTask[] {
+  return tasks.filter((task) => !task.completed);
+}
+
 export function filterTasks(
   tasks: TodoTask[],
   filter: TodoFilter,
