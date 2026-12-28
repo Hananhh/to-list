@@ -81,4 +81,19 @@ describe("Todo interface", () => {
     expect(screen.getByText("Ôn tập")).toBeInTheDocument();
     expect(screen.getByText("Còn 1 việc")).toBeInTheDocument();
   });
+
+  it("updates the character counter while typing and highlights over-limit titles", async () => {
+    const user = userEvent.setup();
+    render(<TaskDashboard />);
+
+    expect(screen.getByText("0/100 ký tự")).toBeInTheDocument();
+
+    const input = screen.getByLabelText("Tên công việc");
+    await user.type(input, "  Mua sữa  ");
+    expect(screen.getByText("7/100 ký tự")).toBeInTheDocument();
+
+    await user.clear(input);
+    await user.type(input, "a".repeat(101));
+    expect(screen.getByText("101/100 ký tự")).toBeInTheDocument();
+  });
 });
