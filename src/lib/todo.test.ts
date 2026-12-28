@@ -7,6 +7,7 @@ import {
   filterTasks,
   loadTasks,
   removeTask,
+  searchTasks,
   toggleTask,
   type TodoTask,
 } from "./todo";
@@ -67,6 +68,13 @@ describe("task list operations", () => {
   it("clears only completed tasks without mutating the original list", () => {
     expect(clearCompletedTasks(tasks)).toEqual([tasks[0]]);
     expect(tasks).toHaveLength(2);
+  });
+
+  it("searches tasks case-insensitively and ignores surrounding whitespace", () => {
+    expect(searchTasks(tasks, "")).toEqual(tasks);
+    expect(searchTasks(tasks, "   ")).toEqual(tasks);
+    expect(searchTasks(tasks, "  sách ")).toEqual([tasks[1]]);
+    expect(searchTasks(tasks, "không có")).toEqual([]);
   });
 });
 

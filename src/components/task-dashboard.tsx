@@ -13,6 +13,7 @@ import {
   getTasksSnapshot,
   removeTask,
   saveTasks,
+  searchTasks,
   subscribeToTasks,
   type TodoFilter,
   type TodoTask,
@@ -32,10 +33,11 @@ export function TaskDashboard() {
     getServerTasksSnapshot,
   );
   const [filter, setFilter] = useState<TodoFilter>("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const visibleTasks = useMemo(
-    () => filterTasks(tasks, filter),
-    [filter, tasks],
+    () => searchTasks(filterTasks(tasks, filter), searchQuery),
+    [filter, searchQuery, tasks],
   );
   const remaining = countRemaining(tasks);
   const completedCount = tasks.length - remaining;
@@ -94,6 +96,20 @@ export function TaskDashboard() {
         </div>
 
         <TaskForm onAdd={addTask} />
+
+        <div className="mb-4">
+          <label htmlFor="task-search-input" className="sr-only">
+            Tìm kiếm công việc
+          </label>
+          <input
+            id="task-search-input"
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Tìm kiếm công việc..."
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#DBEAFE]"
+          />
+        </div>
 
         <div className="mb-4 flex items-center justify-between pb-1">
           <div className="flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1">
